@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estoque Esportivo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Estoque Esportivo</h1>
+    <p>Controle simples de produtos</p>
+  </header>
+
+  <main>
+    <section>
+      <h2 id="titulo-formulario">Cadastrar produto</h2>
+
+      <form id="form-produto">
+        <label for="nome">Nome do produto</label>
+        <input type="text" id="nome" required>
+
+        <label for="categoria">Categoria</label>
+        <input type="text" id="categoria" placeholder="Ex.: Roupas, Bolas, Acessórios" required>
+
+        <label for="quantidade">Quantidade em estoque</label>
+        <input type="number" id="quantidade" min="0" required>
+
+        <label for="preco">Preço (R$)</label>
+        <input type="number" id="preco" min="0" step="0.01" required>
+
+        <button type="submit" id="botao-salvar">Cadastrar</button>
+        <button type="button" id="botao-cancelar" hidden>Cancelar</button>
+      </form>
+
+      <p id="mensagem" role="status" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2>Produtos cadastrados</h2>
+      <div id="lista-produtos"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Atividade de Programação Web</p>
+  </footer>
+</body>
+</html>

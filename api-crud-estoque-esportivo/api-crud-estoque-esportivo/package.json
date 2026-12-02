@@ -1,0 +1,12 @@
+{
+  "name": "api-crud-estoque-esportivo",
+  "version": "1.0.0",
+  "description": "Controle simples de estoque de produtos esportivos.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

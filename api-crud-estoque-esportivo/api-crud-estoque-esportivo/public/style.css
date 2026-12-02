@@ -1,0 +1,114 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #222;
+}
+
+header {
+  background: #2457a7;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+header h1 {
+  margin: 0 0 6px;
+}
+
+header p {
+  margin: 0;
+}
+
+main {
+  width: 90%;
+  max-width: 750px;
+  margin: 25px auto;
+}
+
+section {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 21px;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 5px;
+}
+
+input {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+}
+
+button {
+  padding: 9px 13px;
+  margin: 12px 5px 0 0;
+  border: none;
+  border-radius: 4px;
+  background: #2457a7;
+  color: white;
+  cursor: pointer;
+}
+
+#botao-cancelar {
+  background: #666;
+}
+
+.excluir {
+  background: #bd3028;
+}
+
+.produto {
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.produto:last-child {
+  border-bottom: none;
+}
+
+.produto h3 {
+  margin: 0 0 7px;
+}
+
+.produto p {
+  margin: 5px 0;
+}
+
+#mensagem {
+  font-weight: bold;
+  min-height: 18px;
+}
+
+footer {
+  text-align: center;
+  color: #666;
+  padding: 15px;
+}
+
+@media (max-width: 500px) {
+  main {
+    width: 94%;
+    margin: 15px auto;
+  }
+
+  section {
+    padding: 14px;
+  }
+}
