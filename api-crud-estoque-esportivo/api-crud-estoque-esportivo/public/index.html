@@ -1,170 +1,60 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <!-- Define a codificação e adapta a página para celulares -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Estoque Esportivo</title>
-
-  <!-- Arquivo responsável pela aparência da página -->
+  <title>Estoque - Sistema</title>
   <link rel="stylesheet" href="style.css">
-
-  <!-- JavaScript controla o cadastro e a listagem dos produtos -->
   <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Menu lateral -->
-    <aside class="sidebar">
-      <a class="brand" href="#visao-geral">
-        <span class="brand-icon">E</span>
-        <span class="brand-name">Estoque<span> Esportivo</span></span>
-      </a>
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">◇</div>
+      <h1>Estoque</h1>
+      <p>Sistema</p>
+    </div>
 
-      <nav class="side-nav" aria-label="Menu principal">
-        <a class="nav-link active" href="#visao-geral">Visão geral</a>
-        <a class="nav-link" href="#cadastro">Cadastrar produto</a>
-        <a class="nav-link" href="#estoque">Ver estoque</a>
-      </nav>
-    </aside>
+    <nav>
+      <a class="menu-item active" href="#produtos">⌂ <span>Produtos</span></a>
+      <a class="menu-item" href="#relatorio">▥ <span>Relatório</span></a>
+    </nav>
+  </aside>
 
-    <!-- Conteúdo principal -->
-    <main class="main-content">
-      <header class="topbar">
-        <div class="breadcrumb">Sistema / Estoque esportivo</div>
-        <span class="date-label" id="currentDate"></span>
-      </header>
+  <header class="topbar">
+    <span>● &nbsp; Olá, Fernando!</span>
+  </header>
 
-      <!-- Resumo com os números do estoque -->
-      <section class="page-heading" id="visao-geral">
-        <div>
-          <h1>Estoque Esportivo</h1>
-          <p>Cadastre e acompanhe os produtos da loja.</p>
-        </div>
-        <a class="button button-primary" href="#cadastro">Novo produto</a>
-      </section>
+  <main class="content" id="produtos">
+    <div class="page-title">
+      <h2><span>◇</span> Produtos em Estoque</h2>
+      <button id="abrir-formulario" class="btn-add">＋ Adicionar Produto</button>
+    </div>
 
-      <section class="stats-grid" aria-label="Resumo do estoque">
-        <article class="stat-card">
-          <div class="stat-top"><span>Total de produtos</span></div>
-          <strong id="totalProdutos">—</strong>
-        </article>
-        <article class="stat-card">
-          <div class="stat-top"><span>Unidades em estoque</span></div>
-          <strong id="totalUnidades">—</strong>
-        </article>
-        <article class="stat-card">
-          <div class="stat-top"><span>Valor em estoque</span></div>
-          <strong id="valorEstoque">—</strong>
-        </article>
-        <article class="stat-card">
-          <div class="stat-top"><span>Estoque baixo</span></div>
-          <strong id="estoqueBaixo">—</strong>
-        </article>
-      </section>
+    <section id="area-formulario" class="form-card" hidden>
+      <h3 id="titulo-formulario">Adicionar produto</h3>
+      <form id="form-produto">
+        <input id="nome" type="text" placeholder="Nome do produto" required>
+        <input id="categoria" type="text" placeholder="Categoria" required>
+        <input id="quantidade" type="number" min="0" step="1" placeholder="Quantidade" required>
+        <input id="preco" type="number" min="0" step="0.01" placeholder="Preço unitário" required>
+        <button id="botao-salvar" class="btn-add" type="submit">Salvar</button>
+        <button id="botao-cancelar" class="btn-cancel" type="button" hidden>Cancelar</button>
+      </form>
+      <p id="mensagem" role="status"></p>
+    </section>
 
-      <!-- Formulário usado para cadastrar e editar produtos -->
-      <section class="panel form-panel" id="cadastro">
-        <div class="panel-heading">
-          <h2 id="titulo-formulario">Cadastrar produto</h2>
-        </div>
-        <p class="panel-description">Informe os dados do produto.</p>
-
-        <form id="form-produto">
-          <div class="field">
-            <label for="nome">Nome do produto *</label>
-            <input type="text" id="nome" name="nome"
-              placeholder="Ex.: Bola de futebol" maxlength="80"
-              autocomplete="off" required>
-          </div>
-
-          <div class="field">
-            <label for="categoria">Categoria *</label>
-            <input type="text" id="categoria" name="categoria"
-              placeholder="Ex.: Bolas, Roupas ou Acessórios"
-              maxlength="40" required>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="quantidade">Quantidade *</label>
-              <input type="number" id="quantidade" name="quantidade"
-                placeholder="0" min="0" step="1" required>
-            </div>
-
-            <div class="field">
-              <label for="preco">Preço unitário (R$) *</label>
-              <div class="price-input">
-                <span>R$</span>
-                <input type="number" id="preco" name="preco"
-                  placeholder="0,00" min="0" step="0.01" required>
-              </div>
-            </div>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" class="button button-primary" id="botao-salvar">
-              Cadastrar produto
-            </button>
-            <button type="button" class="button button-ghost" id="botao-cancelar" hidden>
-              Cancelar
-            </button>
-          </div>
-        </form>
-
-        <!-- O JavaScript exibe mensagens de sucesso ou erro neste espaço -->
-        <p id="mensagem" class="feedback" role="status" aria-live="polite"></p>
-      </section>
-
-      <!-- Tabela/lista de produtos cadastrados -->
-      <section class="panel inventory-panel" id="estoque">
-        <div class="inventory-heading">
-          <div>
-            <h2>Produtos em estoque</h2>
-            <p>Pesquise, edite ou exclua um produto.</p>
-          </div>
-
-          <div class="inventory-tools">
-            <label class="search-field">
-              <span>⌕</span>
-              <input type="search" id="buscaProduto"
-                placeholder="Buscar produto..." aria-label="Buscar produto">
-            </label>
-
-            <select id="filtroCategoria" aria-label="Filtrar por categoria">
-              <option value="">Todas as categorias</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Os produtos são inseridos aqui pelo JavaScript -->
-        <div class="table-wrap">
-          <div class="table-head" aria-hidden="true">
-            <span>PRODUTO</span>
-            <span>CATEGORIA</span>
-            <span>QUANTIDADE</span>
-            <span>PREÇO UNITÁRIO</span>
-            <span>STATUS</span>
-            <span>AÇÕES</span>
-          </div>
-
-          <div id="lista-produtos" class="product-list">
-            <div class="loading-state">Carregando produtos...</div>
-          </div>
-        </div>
-
-        <div class="inventory-footer">
-          <span id="contadorProdutos">Carregando registros...</span>
-          <span>Estoque atualizado</span>
-        </div>
-      </section>
-
-      <footer class="page-footer">
-        <span>Projeto acadêmico de Programação Web</span>
-        <span>Estoque Esportivo</span>
-      </footer>
-    </main>
-  </div>
+    <section class="table-card">
+      <div class="table-head">
+        <span>Nome</span>
+        <span>Categoria</span>
+        <span>Quantidade</span>
+        <span>Ações</span>
+      </div>
+      <div id="lista-produtos">
+        <p class="loading">Carregando produtos...</p>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
